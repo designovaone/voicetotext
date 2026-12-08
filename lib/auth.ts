@@ -2,7 +2,10 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 
 const COOKIE_NAME = 'vt_session';
-const MAX_AGE_SECONDS = 60 * 60 * 24; // 24h
+// Rolling session: each app open re-issues the cookie (see refreshSession),
+// so you only re-enter the passphrase after 90 days without using the app.
+// Changing UNLOCK_PHRASE invalidates every session at once.
+const MAX_AGE_SECONDS = 60 * 60 * 24 * 90; // 90 days
 
 function secret(): string {
   const s = process.env.UNLOCK_PHRASE;
@@ -49,6 +52,13 @@ export async function isAuthed(): Promise<boolean> {
   const age = (Date.now() - Number(issuedAt)) / 1000;
   if (!Number.isFinite(age) || age < 0 || age > MAX_AGE_SECONDS) return false;
   return true;
+}
+
+// Call only from a Route Handler or Server Function (cookies can't be set
+// while rendering a Server Component).
+export async function refreshSession() {
+  const c = await cookies();
+  c.set(issueSessionCookie());
 }
 
 export const SESSION_COOKIE_NAME = COOKIE_NAME;

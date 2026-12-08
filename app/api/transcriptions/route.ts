@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isAuthed } from '@/lib/auth';
+import { isAuthed, refreshSession } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import type { Transcription } from '@/lib/types';
 
@@ -9,6 +9,8 @@ export async function GET() {
   if (!(await isAuthed())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  // The app calls this on every open, so the 90-day session keeps rolling.
+  await refreshSession();
   try {
     const rows = (await sql`
       SELECT id, text, segments, created_at, updated_at

@@ -37,8 +37,22 @@ export default function UnlockScreen() {
         className="w-full max-w-sm flex flex-col gap-4"
       >
         <h1 className="text-2xl font-semibold text-center">VoiceText</h1>
+        {/* Username exists only so iOS Passwords saves this app's entry under
+            its own name instead of mixing it with other *.vercel.app logins.
+            The server ignores it. */}
+        <input
+          type="text"
+          name="username"
+          autoComplete="username"
+          defaultValue="voicetext"
+          autoCapitalize="none"
+          autoCorrect="off"
+          aria-label="Username"
+          className="w-full h-12 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-base outline-none focus:border-zinc-900 dark:focus:border-zinc-300"
+        />
         <input
           type="password"
+          name="password"
           autoFocus
           autoComplete="current-password"
           value={phrase}
