@@ -1,7 +1,7 @@
 import type { AudioFormat } from './types';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const TRANSCRIBE_MODEL = 'google/gemini-3.5-flash';
+const TRANSCRIBE_MODEL = 'google/gemini-3.6-flash';
 const TRANSFORM_MODEL = 'anthropic/claude-haiku-4.5';
 
 const TRANSCRIBE_PROMPT =
@@ -45,8 +45,8 @@ export async function transcribeAudio(
 ): Promise<string> {
   return callOpenRouter({
     model: TRANSCRIBE_MODEL,
-    // Reasoning can't be disabled on gemini-3.5-flash. "low" costs ~20% less
-    // than the default and was as accurate on accented speech in testing.
+    // Reasoning can't be disabled on Gemini 3.x Flash. "low" costs ~half
+    // of the default and was the most accurate on accented speech in testing.
     reasoning: { effort: 'low' },
     messages: [
       {
