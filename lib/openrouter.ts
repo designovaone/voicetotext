@@ -45,6 +45,9 @@ export async function transcribeAudio(
 ): Promise<string> {
   return callOpenRouter({
     model: TRANSCRIBE_MODEL,
+    // Reasoning can't be disabled on gemini-3.5-flash. "low" costs ~20% less
+    // than the default and was as accurate on accented speech in testing.
+    reasoning: { effort: 'low' },
     messages: [
       {
         role: 'user',
