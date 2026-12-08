@@ -1,7 +1,7 @@
 import type { AudioFormat } from './types';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const TRANSCRIBE_MODEL = 'google/gemini-2.5-flash';
+const TRANSCRIBE_MODEL = 'google/gemini-3.5-flash';
 const TRANSFORM_MODEL = 'anthropic/claude-haiku-4.5';
 
 const TRANSCRIBE_PROMPT =
