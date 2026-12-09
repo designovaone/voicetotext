@@ -9,28 +9,36 @@ Happy talking.
 ## How it works
 
 ```
-Browser (MediaRecorder)
-    │  audio/mp4 blob
+Browser / iPhone PWA  (MediaRecorder)
+    │  audio/webm (Opus) if the browser supports it, otherwise audio/mp4
     ▼
-POST /api/transcribe  ──▶  OpenRouter
-                            ├─ google/gemini-3.6-flash  (transcribe)
-                            └─ anthropic/claude-haiku-4.5  (clean up)
+POST  /api/transcribe              new note
+PATCH /api/transcriptions/[id]     "Continue": append to an existing note
+    │  checks the session cookie (passphrase login, 90-day rolling session)
+    │  audio → base64, no server-side conversion
+    ▼
+OpenRouter  (one API key)
+    ├─ 1. google/gemini-3.6-flash, reasoning low   → raw transcript
+    └─ 2. anthropic/claude-haiku-4.5                → cleaned-up text
     │
     ▼
-Neon Postgres  (transcriptions table)
+Neon Postgres  (transcriptions table: insert, or append and bump segments)
+    │
+    ▼
+Browser shows the note and copies it to the clipboard
 ```
 
-No server-side audio conversion: Gemini accepts `mp4`/`m4a`/`aac` directly through OpenRouter's `input_audio` content type.
+No server-side audio conversion: Gemini accepts `webm`, `mp4`/`m4a`, `aac`, `wav` and `mp3` directly through OpenRouter's `input_audio` content type.
 
 ### Model choice (updated 2026-12-08)
 
-In December 2026, OpenRouter retired `google/gemini-2.5-flash`. Every recording failed with a 404 until the app moved to a new model. I compared 13 audio models available on OpenRouter, using English clips read by German voices in the iPhone's m4a format. `google/gemini-3.6-flash` with low reasoning had the fewest errors (0.7% of words wrong, versus 1.1% for `gemini-3.5-flash`). At about 0.8¢ per 2.5-minute note, it costs about the same as the old 2.5 Flash. Newer Gemini 3.7/3.8 Flash randomly blocked harmless audio as "unsafe". The lite models misheard too many words, and the OpenAI, Mistral and Meta audio models can't read m4a without conversion.
+In December 2026, OpenRouter retired `google/gemini-2.5-flash`. Every recording failed with a 404 until the app moved to a new model. I compared 13 audio models available on OpenRouter, using English clips read by German voices, sent as m4a. `google/gemini-3.6-flash` with low reasoning had the fewest errors (0.7% of words wrong, versus 1.1% for `gemini-3.5-flash`). At about 0.8¢ per 2.5-minute note, it costs about the same as the old 2.5 Flash. Newer Gemini 3.7/3.8 Flash randomly blocked harmless audio as "unsafe". The lite models misheard too many words, and the OpenAI, Mistral and Meta audio models can't read m4a without conversion.
 
 ## Features
 
 - Record up to 10 minutes per segment, or use **Continue** to append another recording to an existing entry.
 - Auto-copy transcribed text to clipboard on completion.
-- Single-user passphrase gate, HMAC-signed cookie.
+- Single-user passphrase login with a pre-filled username (so iPhone AutoFill keeps it apart from other apps), HMAC-signed cookie, 90-day rolling session.
 - Installable as a PWA on iPhone Home Screen.
 
 ## Stack
