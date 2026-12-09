@@ -237,7 +237,7 @@ const transcribeResponse = await fetch('https://openrouter.ai/api/v1/chat/comple
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    model: 'google/gemini-2.5-flash',
+    model: 'google/gemini-3.6-flash',
     messages: [{
       role: 'user',
       content: [
@@ -252,7 +252,7 @@ const transcribeResponse = await fetch('https://openrouter.ai/api/v1/chat/comple
 - Raw browser blob base64-encoded and forwarded (no transcoding)
 - `format` value matches browser mimeType: `mp4` for Safari, TBD for Chrome webm
 - Prompt includes accent hint for better accuracy
-- Model: `google/gemini-2.5-flash` via OpenRouter
+- Model: `google/gemini-3.6-flash` with reasoning low (was `gemini-2.5-flash` until it was retired from OpenRouter, Dec 2026) via OpenRouter
 - Cost (verified): ~$0.0001 per short clip; 10-min clip ≈ $0.002
 
 ### Transform via OpenRouter → Haiku (Server)
@@ -409,6 +409,6 @@ Note: OpenRouter uses standard fetch (OpenAI-compatible REST API), no SDK needed
 ## Open Questions
 
 6. **Domain:** Confirm naming — `voicetext.coffeit.com` or similar.
-7. **Chrome webm support:** Verify `google/gemini-2.5-flash` accepts `audio/webm;codecs=opus`
+7. **Chrome webm support:** Verify `google/gemini-3.6-flash` accepts `audio/webm;codecs=opus`
    with `format: 'webm'` in-browser during Phase 2. If not, fallback = Safari-only on Mac,
    or client-side Web Audio API decode to WAV before upload.

@@ -13,7 +13,7 @@ Browser (MediaRecorder)
     │  audio/mp4 blob
     ▼
 POST /api/transcribe  ──▶  OpenRouter
-                            ├─ google/gemini-2.5-flash  (transcribe)
+                            ├─ google/gemini-3.6-flash  (transcribe)
                             └─ anthropic/claude-haiku-4.5  (clean up)
     │
     ▼
@@ -33,7 +33,7 @@ No server-side audio conversion: Gemini accepts `mp4`/`m4a`/`aac` directly throu
 
 - Next.js 16 (App Router) on Vercel
 - Neon Postgres via `@neondatabase/serverless`
-- OpenRouter (`google/gemini-2.5-flash` + `anthropic/claude-haiku-4.5`)
+- OpenRouter (`google/gemini-3.6-flash` + `anthropic/claude-haiku-4.5`)
 - Tailwind v4
 
 ## Local development
