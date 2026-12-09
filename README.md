@@ -22,6 +22,10 @@ Neon Postgres  (transcriptions table)
 
 No server-side audio conversion: Gemini accepts `mp4`/`m4a`/`aac` directly through OpenRouter's `input_audio` content type.
 
+### Model choice (updated 2026-12-08)
+
+In December 2026, OpenRouter retired `google/gemini-2.5-flash`. Every recording failed with a 404 until the app moved to a new model. I compared 13 audio models available on OpenRouter, using English clips read by German voices in the iPhone's m4a format. `google/gemini-3.6-flash` with low reasoning had the fewest errors (0.7% of words wrong, versus 1.1% for `gemini-3.5-flash`). At about 0.8¢ per 2.5-minute note, it costs about the same as the old 2.5 Flash. Newer Gemini 3.7/3.8 Flash randomly blocked harmless audio as "unsafe". The lite models misheard too many words, and the OpenAI, Mistral and Meta audio models can't read m4a without conversion.
+
 ## Features
 
 - Record up to 10 minutes per segment, or use **Continue** to append another recording to an existing entry.
