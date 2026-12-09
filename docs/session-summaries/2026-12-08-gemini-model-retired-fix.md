@@ -33,7 +33,7 @@ Every upload in the live app showed an error toast right after sending a recordi
 1. Add `console.error` in the catch blocks of `/api/transcribe` and `PATCH /api/transcriptions/[id]`, so failures show in the Vercel logs.
 2. Optional: make `/api/health` check that both model IDs are still listed at `https://openrouter.ai/api/v1/models` (that endpoint is free and needs no key).
 3. German-accent quality check against the Ottex baseline, using real speech (carried over).
-4. Chrome webm support on `gemini-3.5-flash` (carried over).
+4. Chrome webm support on `gemini-3.6-flash` (carried over).
 5. Rate limiting to protect against runaway cost (carried over).
 6. Review `plan/v2-multi-user.md`, then commit or discard it (carried over).
 
@@ -67,3 +67,10 @@ Side finding: sending 8 requests in parallel triggered `402 would exceed your av
 - iPhone AutoFill mixed up passwords between several `*.vercel.app` apps, because each login had only a password field. Added a pre-filled username field ("voicetext").
 - Sessions were only 24 hours. They are now 90 days and renew on each app open. Commit `a31c202`, deployed and checked live (cookie `Max-Age=7776000`, renewed on `GET /api/transcriptions`).
 - Added a global rule to the user-level Claude instructions: Vercel apps always get username + password logins, and older apps get updated whenever they are next touched.
+
+## Wrap-up (2026-12-09)
+- **README** now has a short "Model choice" section that explains the switch and why 3.6 Flash won (`62ec10e`).
+- **Docs committed**: README, implementation plan, and both session summaries (`e69206d`).
+- **Deployment**: `main` is on `62ec10e`. Production is https://voicetotext-navy.vercel.app and redeploys automatically on push. No Vercel environment variables were added or changed this session.
+- **Final setup**: `google/gemini-3.6-flash` with reasoning low, then `anthropic/claude-haiku-4.5` for cleanup. About 0.8¢ per 2.5-minute note. The user confirmed it works well in German and English.
+- **Next steps** are unchanged from the list above, with item 4 now meaning 3.6 Flash.
